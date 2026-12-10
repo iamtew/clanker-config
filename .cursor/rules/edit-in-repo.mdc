@@ -1,0 +1,17 @@
+---
+description: This workspace is the Clanker config source. Author skills and rules here. Never write the Cursor user directory.
+alwaysApply: true
+---
+
+# Author config in this repo
+
+This workspace is the Clanker config repo. Changes are saved here. Meat Bag installs later with `just`. Do not write the live Cursor config.
+
+- A new skill is `skills/<name>/SKILL.md` in this repo.
+- A new rule for other repos is `Rules/<name>.mdc` in this repo.
+- Do not create or edit `~/.cursor/skills/`, `~/.cursor/rules/`, or User Rules. That directory is the install destination.
+- Do not run `just install`, `just update`, or `just uninstall` unless asked.
+
+Example: "add a skill" means `skills/some-skill/SKILL.md` here. It does not mean a folder under the Cursor user directory.
+
+This file stays in this repo's `.cursor/rules/`. It is not part of `Rules/`, because that folder gets copied into other projects.

@@ -4,6 +4,12 @@ tew's files to configure his AI agents, tracked here for his convenience.
 
 Needs `just` on PATH (Windows and Linux).
 
+## Working here
+
+Author config in this repo. A new skill is `skills/<name>/SKILL.md`. A rule meant to be copied into other repos is `Rules/<name>.mdc`. Do not write `~/.cursor/` and do not run `just install` unless asked.
+
+`.cursor/rules/edit-in-repo.mdc` is always applied in this workspace so that is known at the start of a chat. It stays here. It is not part of the `Rules/` copy set.
+
 ## `skills/`
 
 Each folder here is a Cursor skill. Install copies it to `~/.cursor/skills/<name>/` (`HOME`, or `USERPROFILE` on Windows). Slash-invoked skills (`/clanker`, `/commit-clanker`, `/bump-version-clanker`, `/release-notes-clanker`, `/check-ur-work-clanker`): extra words after the name are the prompt.
