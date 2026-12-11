@@ -1,10 +1,9 @@
 ---
 name: todo-clanker
 description: >-
-  Adds a self-contained todo to HANDOFF.md at the repo root so a later
-  Clanker can build it with no chat. Use only when explicitly invoked as
-  todo-clanker or /todo-clanker. Extra words are the item to record. Do not
-  implement the item.
+  Writes one self-contained todo into HANDOFF.md and stops. The item is
+  for a later session, not this one. Use only when explicitly invoked as
+  todo-clanker or /todo-clanker. Extra words are the item to record.
 disable-model-invocation: true
 argument-hint: "[the todo]"
 ---
@@ -13,7 +12,7 @@ argument-hint: "[the todo]"
 
 Slash-only. `/todo-clanker` plus the item. Extra words are the prompt, not `$ARGUMENTS`.
 
-Record the item. Do not build it.
+This turn only writes the item down. Implementation is later, in another session, when someone asks. Do not start it here: no product code, no tests, no spec edits, no "while I'm here."
 
 ## Where
 
@@ -27,7 +26,7 @@ No `HANDOFF.md`: create one with a short header (session notes, not product yet,
 
 A later Clanker has no chat. The item is the whole brief.
 
-Read the code the item will name. Cite real paths and symbols. Do not invent a function, a setting key, a test file, or a command.
+Read only enough to name real paths and symbols in the note. Cite those. Do not invent a function, a setting key, a test file, or a command. Reading is not a start on the work.
 
 Fuzzy decision (scope, the product's word for it, which surface): ask. Do not guess behavior Meat Bag did not decide.
 
@@ -77,4 +76,4 @@ Stop when a stranger can answer, from the item alone:
 
 ## Done
 
-`HANDOFF.md` has the item. Nothing else changed. Do not commit or push from this skill.
+`HANDOFF.md` has the item. That is the whole job. Stop. Do not commit or push from this skill.
