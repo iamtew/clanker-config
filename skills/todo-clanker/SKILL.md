@@ -76,4 +76,16 @@ Stop when a stranger can answer, from the item alone:
 
 ## Done
 
-`HANDOFF.md` has the item. That is the whole job. Stop. Do not commit or push from this skill.
+`HANDOFF.md` has the item. Commit only that file, then stop. No push. Not a git repo: stop without committing.
+
+`git status` and `git diff` first. Never `git config`, `--no-verify`, `-i`, or `git add -p`. No amend. Never secrets. Subject ≤50: present tense, imperative, first letter not capitalized, no trailing `.`. Body: bullets.
+
+PowerShell:
+
+```powershell
+git commit -m @"
+subject line
+
+- bullet
+"@
+```
