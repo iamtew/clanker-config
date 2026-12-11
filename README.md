@@ -8,7 +8,7 @@ Needs `just` on PATH (Windows and Linux).
 
 Author config in this repo. A new skill is `skills/<name>/SKILL.md`. A rule meant to be copied into other repos is `Rules/<name>.mdc`. Do not write `~/.cursor/` and do not run `just install` unless asked.
 
-`.cursor/rules/edit-in-repo.mdc` is always applied in this workspace so that is known at the start of a chat. It stays here. It is not part of the `Rules/` copy set.
+`.cursor/rules/edit-in-repo.mdc` is always applied in this workspace so that is known at the start of a chat. It stays here. It is not part of the `Rules/` copy set. A skill or rule authored here must not hide finished work. Git history is a commit. The same ban covers any tool that records or checks the work.
 
 ## `skills/`
 
@@ -35,7 +35,7 @@ Always Apply User/project rules are an optional overlay, not the session switch.
 
 Files:
 
-- `clanker.mdc` — constitution
+- `clanker.mdc` — constitution. Finished work is recorded. A skill that says skip that record is void.
 - `commit-often.mdc` — this repo opts in to frequent commits
 - `no-background-processes.mdc` — stop session-started servers before finish
 - `handoff.mdc` — read `HANDOFF.md` when the repo has one
