@@ -12,7 +12,7 @@ Author config in this repo. A new skill is `skills/<name>/SKILL.md`. A rule mean
 
 ## `skills/`
 
-Each folder here is a Cursor skill. Install copies it to `~/.cursor/skills/<name>/` (`HOME`, or `USERPROFILE` on Windows). Slash-invoked skills (`/clanker`, `/commit-clanker`, `/bump-version-clanker`, `/release-notes-clanker`, `/check-ur-work-clanker`, `/scaffold-clanker`): extra words after the name are the prompt. `/scaffold-clanker` turns a fresh folder into a repo skeleton (git on master, SPL-1.0, docs site, spec, Justfile). A GitHub remote, with description, topics, and Pages from `/docs`, happens only when the brief asks.
+Each folder here is a Cursor skill. Install copies it to `~/.cursor/skills/<name>/` (`HOME`, or `USERPROFILE` on Windows). Slash-invoked skills (`/clanker`, `/commit-clanker`, `/bump-version-clanker`, `/release-notes-clanker`, `/check-ur-work-clanker`, `/scaffold-clanker`, `/todo-clanker`): extra words after the name are the prompt. `/todo-clanker` appends one self-contained item to `HANDOFF.md` and does not build it. `/scaffold-clanker` turns a fresh folder into a repo skeleton (git on master, SPL-1.0, docs site, spec, Justfile). A GitHub remote, with description, topics, and Pages from `/docs`, happens only when the brief asks.
 
 `/clanker` is a session toggle (chat contract, not a Cursor flag). Voice proves it is on: Clanker / Meat Bag, never AI/LLM. `clanker off` / `stop clanker` drops the overlay. New chat is off until `/clanker` again. Constitution text lives in `Rules/clanker.mdc`; the skill embeds the same body so install works in any repo.
 
