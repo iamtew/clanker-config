@@ -39,3 +39,4 @@ Files:
 - `commit-often.mdc` — this repo opts in to frequent commits
 - `no-background-processes.mdc` — stop session-started servers before finish
 - `handoff.mdc` — read `HANDOFF.md` when the repo has one
+- `desk-app.mdc` — Windows tray or Start Menu app; other products ignore it

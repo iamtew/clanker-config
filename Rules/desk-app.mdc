@@ -1,0 +1,18 @@
+---
+description: Windows desk app. Tray, one instance, no console. Dev paths stay off the installed exe.
+alwaysApply: true
+---
+
+# Desk app
+
+Only when this product is a Windows app a Meat Bag installs and launches from the Start Menu or the tray. Any other product: ignore this file.
+
+Match the desk. Start Menu, tray, Exit, data under `%LOCALAPPDATA%` or `%APPDATA%`. No empty console. A second launch refuses. The port is fixed. If it is taken, show a dialog and exit. Do not pick another port. UI is WebView2, not a browser the app launches.
+
+`-H=windowsgui` (or the Rust subsystem equivalent) stays on the installed exe. `just run`, env overrides, and a spare port are for development. They do not define the installed exe.
+
+Quit the app before deleting a folder the running exe locks (WebView2 user data, a db beside the exe).
+
+One job has one name, on the button, the URL, the tray line, and the docs. Rename the whole family in one pass. Alpha: no leftover alias.
+
+Before editing, name the desk surfaces the change hits: install, start, tray, pages, OBS, copied URLs, quit, data. A local win that makes the desk weird is a bug.
