@@ -49,14 +49,34 @@ docs/vendor/marked/    marked.min.js + LICENSE.md
 
 `docs/` root is only `index.html`, `manual.html`, and `.nojekyll`. css, js, img, snd, vid, and vendor are folders. Create `img`, `snd`, or `vid` only when a file is going in. No `.gitkeep`.
 
-No `src/`, package file, or `.cursor` rule unless the brief names that stack or that rule. No credits page for MIT, BSD, ISC, or SPL. Those keep a license file next to the copy.
+No `.cursor` rule unless the brief asks for one. No credits page for MIT, BSD, ISC, or SPL. Those keep a license file next to the copy.
+
+## Readers
+
+Meat Bags and Clankers both have to read and change the repo. Write the skeleton that way: ordinary names, comments a person can follow, no private structure.
+
+This is easy to drop once the skill is closed. Copy it into the project's `AGENTS.md` from the template and leave that section intact.
+
+## Language
+
+When the brief names a language, use the layout that language's own tool creates. Do not invent directories (`source/`, `app/code/`, a homemade `pkg/`).
+
+- Go: `go mod init`. One binary in `cmd/<name>/main.go`. Importable packages are sibling directories. `internal/` only for code other modules must not import. Skip the unofficial project-layout tree (`pkg/`, `api/`, `build/`, empty `web/`).
+- Rust: `cargo new` or `cargo new --lib`. `Cargo.toml`, `src/main.rs` and/or `src/lib.rs`. No empty workspace.
+- .NET: `dotnet new` for the project kind the brief named.
+- Node: `package.json` at the repo root, source where that runtime already looks.
+- Python: a single module at the root for a script, or the src layout when it is a package. Do not invent `source/`.
+
+If several layouts are normal and the brief does not pick, ask. If the brief names no language, do not add a source tree.
+
+Add the ordinary `build`, `test`, and `run` recipes for that language, each with a comment on the line above. Add the matching `.gitignore` lines. Record the chosen tree in `AGENTS.md` in one short paragraph. The tree should build. Do not fill it with product code the brief did not spell out.
 
 ## Files
 
 Copy from `templates/` next to this skill:
 
 - `docs/index.html`, `docs/manual.html`, `docs/css/site.css`, `docs/js/manual.js`, `docs/.nojekyll`
-- `Justfile`, `.gitignore`, `.gitattributes`
+- `Justfile`, `.gitignore`, `.gitattributes`, `AGENTS.md`
 
 Replace every `PROJECT_NAME`, `EYEBROW`, and `LEDE`. Delete the eyebrow line when the brief has no short context (platform, who it is for). Add a GitHub link only after the remote exists. If the brief names colors, put them in `:root` in `docs/css/site.css`.
 
@@ -102,7 +122,7 @@ With GitHub, the manual link is `https://LOGIN.github.io/REPO/manual.html` plus 
 
 `spec/` is the build contract. `spec/spec.md` is enough for one concern. Split only when the brief has separate concerns (naming, protocol, format). Add `spec/INDEX.md` only when there is more than one spec file.
 
-`AGENTS.md`: read `HANDOFF.md` first, update it at the end of a session. `spec/` is the source of truth. Point at `docs/md/` for the human manual. Constraints and layout come from the brief. Name the license.
+`AGENTS.md`: copy `templates/AGENTS.md`. Replace `LICENSE_NAME`, `LAYOUT`, and `CONSTRAINTS`. Do not delete or rewrite `## Readers`. `LAYOUT` is the tree from the Language section, or one line that there is no source tree yet and the next session must use the language's own tool when one is chosen. `CONSTRAINTS` is the brief's platform and rules, or `None named.`
 
 `HANDOFF.md`: goal from the brief, current state (skeleton only), next items the brief already named. No invented backlog.
 
@@ -110,7 +130,7 @@ With GitHub, the manual link is `https://LOGIN.github.io/REPO/manual.html` plus 
 
 Keep the copied `default` and `docs` recipes. `docs` serves port 8000. Do not run it. If the Meat Bag wanted a preview and nothing is listening, one line: `localhost:8000 not listening.`
 
-Append a recipe only when the brief names a command. A comment on the line above every recipe, so `just --list` reads well. Add matching `.gitignore` lines for that stack (`target/`, `node_modules/`). Do not add a stack the brief did not name.
+A comment on the line above every recipe, so `just --list` reads well. The Language section adds `build`, `test`, and `run` when a language is named. Other recipes only when the brief names that command.
 
 ### License
 
