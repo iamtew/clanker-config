@@ -38,8 +38,26 @@ Do all N passes. A clean pass counts.
 
 Each pass looks at a different surface so later passes are not a copy of the first: the change, then callers and shared state, then error and cleanup, then what the fix itself added.
 
+## Commit
+
+A pass that edited files commits that pass before the next one. One concern. A clean pass commits nothing.
+
+Scope was an already-dirty diff and those paths are still dirty at the end: one commit of that reviewed diff. Do not stage unrelated paths or secrets (`.env`, credentials, keys).
+
+`git status` and `git diff` first. Never `git config`, `--no-verify`, `-i`, or `git add -p`. No amend. No push. Not a git repo: do not commit.
+
+Subject ≤50 chars: present tense, imperative, first letter not capitalized, no trailing `.`. Body: bullets, same style.
+
+PowerShell:
+
+```powershell
+git commit -m @"
+subject line
+
+- bullet
+"@
+```
+
 ## Report
 
-One short block per pass: found, changed, verified.
-
-Fixes stay in the working tree. Do not commit or push.
+One short block per pass: found, changed, verified. Hash and subject when a commit landed.
