@@ -1,0 +1,14 @@
+---
+description: Session notes live in HANDOFF.md when that file is at the repo root.
+alwaysApply: true
+---
+
+# Handoff
+
+No `HANDOFF.md` at the repo root: ignore this file.
+
+Read `HANDOFF.md` at the start of a session. Append session notes there. "Add to the handoff" means edit that file.
+
+Shipped behavior goes in the spec that file already names (`spec/`, `docs/SPEC.md`, or a page it points at). Do not open a second handoff, a `TODO.md`, or a spec section for work that is not product yet.
+
+A later Clanker has no chat. A note names the files and the trap.
