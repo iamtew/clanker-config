@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy Rules/*.mdc onto matching copies under the parent src folder.
+"""Copy Rules/*.mdc onto matching copies under ~/src.
 
 A dest file is a copy when it has the same filename as a Rules/ file and
 either matches that file's description or still contains a long unique line
@@ -110,13 +110,16 @@ def main() -> int:
         "--src-root",
         type=Path,
         default=None,
-        help="Folder that holds consumer projects. Default: parent of this repo.",
+        help="Folder that holds consumer projects. Default: ~/src.",
     )
     args = parser.parse_args()
 
     config_root = repo_root()
     rules_dir = config_root / "Rules"
-    src_root = (args.src_root or config_root.parent).resolve()
+    src_root = (args.src_root or (Path.home() / "src")).expanduser().resolve()
+    if not src_root.is_dir():
+        print(f"missing src root: {src_root}", file=sys.stderr)
+        return 1
     sources = {p.name: p for p in rules_dir.glob("*.mdc")}
     if not sources:
         print("no Rules/*.mdc files", file=sys.stderr)
