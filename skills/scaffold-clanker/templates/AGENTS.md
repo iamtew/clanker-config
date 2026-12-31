@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read HANDOFF.md at the start of a session. Update it at the end.
+Read `HANDOFF.md` at the start of a session. Close each unit in that file: off **Open** when that list exists, top index matches when that file has an index, **Landed**, and a live-check line when the item named one. Mark **Live-checked** only after Meat Bag says the check passed. When Meat Bag asks for the open list, and again before the next item, pause on any unconfirmed live check. Rule: [`.cursor/rules/handoff.mdc`](.cursor/rules/handoff.mdc).
 
 ## Source of truth
 

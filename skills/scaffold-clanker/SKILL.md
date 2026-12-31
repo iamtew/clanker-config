@@ -2,11 +2,11 @@
 name: scaffold-clanker
 description: >-
   Scaffolds a fresh project folder: git init on master, SPL-1.0, a light README,
-  spec/, AGENTS.md, HANDOFF.md, a Justfile, and a no-Jekyll docs site (landing
-  plus a marked manual). Use only when explicitly invoked as scaffold-clanker
-  or /scaffold-clanker. Extra words are the project brief. Creates a public
-  GitHub repo with description, topics, and Pages from /docs only when the
-  brief asks for a GitHub remote.
+  spec/, AGENTS.md, HANDOFF.md, `.cursor/rules/handoff.mdc`, a Justfile, and a
+  no-Jekyll docs site (landing plus a marked manual). Use only when explicitly
+  invoked as scaffold-clanker or /scaffold-clanker. Extra words are the project
+  brief. Creates a public GitHub repo with description, topics, and Pages from
+  /docs only when the brief asks for a GitHub remote.
 disable-model-invocation: true
 argument-hint: "[project brief]"
 ---
@@ -34,6 +34,7 @@ README.md              light splash. points at the manual
 LICENSE                SPL-1.0 text, unless the brief names another license
 AGENTS.md
 HANDOFF.md
+.cursor/rules/handoff.mdc
 Justfile               default recipe is just --list
 .gitignore
 .gitattributes
@@ -49,7 +50,7 @@ docs/vendor/marked/    marked.min.js + LICENSE.md
 
 `docs/` root is only `index.html`, `manual.html`, and `.nojekyll`. css, js, img, snd, vid, and vendor are folders. Create `img`, `snd`, or `vid` only when a file is going in. No `.gitkeep`.
 
-No `.cursor` rule unless the brief asks for one. No credits page for MIT, BSD, ISC, or SPL. Those keep a license file next to the copy.
+Always copy `templates/handoff.mdc` to `.cursor/rules/handoff.mdc`. That file must stay identical to `Rules/handoff.mdc` in clanker-config. No other `.cursor` rule unless the brief asks for one. No credits page for MIT, BSD, ISC, or SPL. Those keep a license file next to the copy.
 
 ## Readers
 
@@ -76,7 +77,7 @@ Add the ordinary `build`, `test`, and `run` recipes for that language, each with
 Copy from `templates/` next to this skill:
 
 - `docs/index.html`, `docs/manual.html`, `docs/css/site.css`, `docs/js/manual.js`, `docs/.nojekyll`
-- `Justfile`, `.gitignore`, `.gitattributes`, `AGENTS.md`
+- `Justfile`, `.gitignore`, `.gitattributes`, `AGENTS.md`, `HANDOFF.md`, `handoff.mdc`
 
 Replace every `PROJECT_NAME`, `EYEBROW`, and `LEDE`. Delete the eyebrow line when the brief has no short context (platform, who it is for). Add a GitHub link only after the remote exists. If the brief names colors, put them in `:root` in `docs/css/site.css`.
 
@@ -124,7 +125,9 @@ With GitHub, the manual link is `https://LOGIN.github.io/REPO/manual.html` plus 
 
 `AGENTS.md`: copy `templates/AGENTS.md`. Replace `LICENSE_NAME`, `LAYOUT`, and `CONSTRAINTS`. Do not delete or rewrite `## Readers`. `LAYOUT` is the tree from the Language section, or one line that there is no source tree yet and the next session must use the language's own tool when one is chosen. `CONSTRAINTS` is the brief's platform and rules, or `None named.`
 
-`HANDOFF.md`: goal from the brief, current state (skeleton only), next items the brief already named. No invented backlog.
+`HANDOFF.md`: copy `templates/HANDOFF.md`. Replace `GOAL` with the brief's goal, keep current state as skeleton only, replace `NEXT` with next items the brief already named. No invented backlog. Leave the close header intact.
+
+Copy `templates/handoff.mdc` to `.cursor/rules/handoff.mdc`. Create `.cursor/rules/` if needed.
 
 ### Justfile
 
@@ -154,7 +157,7 @@ One commit:
 ```
 scaffold <folder>
 
-- docs site, spec, agents notes, justfile
+- docs site, spec, agents notes, handoff rule, justfile
 - license SPL-1.0
 ```
 
