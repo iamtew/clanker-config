@@ -29,7 +29,7 @@ Slash-only. `/commit-clanker` attaches this skill to that message. Extra words a
 2. Stage relevant files. Never secrets (`.env`, credentials, keys).
 3. Never `git config`. Never `--no-verify` or skip hooks. Never `-i` or interactive `git add -p`.
 4. Never force-push. Never amend unless Meat Bag asked and HEAD is yours and unpushed. If amending, `git log -1` only for authorship/unpushed — not style.
-5. Commit only. Push only if they said push or ship it.
+5. Commit only. Push only if they asked to push.
 6. Empty diff → no commit.
 7. Commit message:
    - bash: `git commit -m "$(cat <<'EOF' ... EOF)"`
