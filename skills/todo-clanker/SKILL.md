@@ -20,7 +20,13 @@ This turn only writes the item down. Implementation is later, in another session
 
 Session notes live there. Product behavior that ships stays in the spec the file already names. Do not open a bug note, a second handoff, or a spec section for work that is not product yet.
 
-No `HANDOFF.md`: create one with a short header (session notes, not product yet, do not implement until asked, a later Clanker has no chat) and this item. Do not invent other items.
+No `HANDOFF.md`: create one with this header, then this item. Do not invent other items.
+
+```markdown
+# HANDOFF
+
+Read this file at the start of a session. A unit is not done until this file matches the tree. When a unit lands: take it off **Open** when that list exists, rewrite the top index when this file has one, mark **Landed**, and leave a short live-check line when the item named one. Mark **Live-checked** only after Meat Bag says the check passed. When Meat Bag asks for the open list, and again before the next item, name any landed unit whose live check is still unconfirmed and wait for passed, failed, or skip for now. Rule: `.cursor/rules/handoff.mdc`.
+```
 
 ## Before writing
 
