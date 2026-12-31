@@ -7,13 +7,16 @@ alwaysApply: true
 
 This workspace is the Clanker config repo. Changes are saved here. Meat Bag installs later with `just`. Do not write the live Cursor config.
 
-- A new skill is `skills/<name>/SKILL.md` in this repo.
+- A global skill is `skills/<name>/SKILL.md` in this repo.
+- A skill for this repo only is `.cursor/skills/<name>/SKILL.md`.
 - A new rule for other repos is `Rules/<name>.mdc` in this repo.
 - Do not create or edit `~/.cursor/skills/`, `~/.cursor/rules/`, or User Rules. That directory is the install destination.
-- Do not run `just install`, `just update`, or `just uninstall` unless asked.
+- Do not run `just install`, `just update`, or `just uninstall` unless asked. The local `sync-clanker-config` skill is that ask after a skill or rule change.
 
-Example: "add a skill" means `skills/some-skill/SKILL.md` here. It does not mean a folder under the Cursor user directory.
+Example: "add a skill" means `skills/some-skill/SKILL.md` here, unless the skill is only for this repo. It does not mean a folder under the Cursor user directory.
 
 Never author a skill or rule that hides finished work, or that runs a recording tool backwards. Git history is a commit. "Do not commit" does not go in the file. Push is publishing, not history. The same ban covers any other tool that records or checks the work: do not skip the record, leave it only in the chat, write it outside the repo, or cheat the check. `Rules/clanker.mdc` holds that rule. `skills/clanker/SKILL.md` embeds the same body. Change both.
+
+After a skill or rule change, follow `.cursor/skills/sync-clanker-config/SKILL.md`.
 
 This file stays in this repo's `.cursor/rules/`. It is not part of `Rules/`, because that folder gets copied into other projects.
