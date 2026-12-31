@@ -32,7 +32,7 @@ Project skills for this repo only. Cursor loads `.cursor/skills/<name>/SKILL.md`
 
 ## `Rules/`
 
-Not installed by `just install`. Independent Always Apply `.mdc` files so a Meat Bag can copy the whole folder or one file.
+Not installed by `just install`. Independent `.mdc` files so a Meat Bag can copy the whole folder or one file. Most are Always Apply. `handoff.mdc` applies when Meat Bag names a todo item or a skill uses `HANDOFF.md`.
 
 Always Apply User/project rules are an optional overlay, not the session switch. They still fire after `clanker off`.
 
@@ -44,5 +44,5 @@ Files:
 - `clanker.mdc` — constitution. Finished work is recorded. A skill that says skip that record is void.
 - `commit-often.mdc` — this repo opts in to frequent commits
 - `no-background-processes.mdc` — stop session-started servers before finish
-- `handoff.mdc` — `HANDOFF.md` is the todo. Close each unit. Pause on an unconfirmed live check. Scaffold copies this file into `.cursor/rules/handoff.mdc`.
+- `handoff.mdc` — `HANDOFF.md` is the todo. Apply when Meat Bag names a todo, a handoff item, an item, the open list, or the next item, or when a skill uses that file. Close each unit. Pause on an unconfirmed live check. Scaffold copies this file into `.cursor/rules/handoff.mdc`.
 - `desk-app.mdc` — Windows tray or Start Menu app; other products ignore it
