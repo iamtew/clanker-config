@@ -18,7 +18,7 @@ Run it after a skill or rule change lands in this repo. Also run it when Meat Ba
 1. Global skills: `just install` from this repo. That is allowed for this skill. Do not write `~/.cursor/` by hand.
 2. Copied rules: `python .cursor/skills/sync-clanker-config/scripts/sync_rules.py`
 
-The script scans the parent `src` folder. It updates a `.cursor/rules/<name>.mdc` file only when `<name>` matches a file in `Rules/` and the dest file is a copy of that rule. A same-name file that is a different rule is skipped. `Noisses/.cursor/rules/clanker.mdc` is that case.
+The script scans the parent `src` folder. It updates a `.cursor/rules/<name>.mdc` file only when `<name>` matches a file in `Rules/` and the dest file is a copy of that rule. A same-name file that is a different rule is skipped.
 
 Dry run: `python .cursor/skills/sync-clanker-config/scripts/sync_rules.py --dry-run`
 
