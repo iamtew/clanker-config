@@ -20,6 +20,8 @@ This turn only writes the item down. Implementation is later, in another session
 
 Session notes live there. Product behavior that ships stays in the spec the file already names. Do not open a bug note, a second handoff, or a spec section for work that is not product yet.
 
+Fill what is missing. Leave existing wording alone.
+
 No `HANDOFF.md`: create one with this header, then this item. Do not invent other items.
 
 ```markdown
@@ -27,6 +29,16 @@ No `HANDOFF.md`: create one with this header, then this item. Do not invent othe
 
 Read this file when Meat Bag asks to work on a todo, a handoff item, an item, the open list, or the next item, and when a skill that uses this file is running. A general prompt leaves this file unread. A unit is not done until this file matches the tree. When a unit lands: take it off **Open** when that list exists, rewrite the top index when this file has one, mark **Landed**, and leave a short live-check line when the item named one. Mark **Live-checked** only after Meat Bag says the check passed. When Meat Bag asks for the open list, and again before the next item, name any landed unit whose live check is still unconfirmed and wait for passed, failed, or skip for now. Rule: `.cursor/rules/handoff.mdc`.
 ```
+
+No `AGENTS.md`: create it with this body.
+
+```markdown
+# AGENTS.md
+
+Read `HANDOFF.md` when Meat Bag asks to work on a todo, a handoff item, an item from that file, the open list, or the next item, and when a skill that uses that file is running. A general prompt leaves `HANDOFF.md` unread. Close each unit in that file: off **Open** when that list exists, top index matches when that file has an index, **Landed**, and a live-check line when the item named one. Mark **Live-checked** only after Meat Bag says the check passed. When Meat Bag asks for the open list, and again before the next item, pause on any unconfirmed live check. Rule: [`.cursor/rules/handoff.mdc`](.cursor/rules/handoff.mdc).
+```
+
+`AGENTS.md` exists and does not mention `HANDOFF.md`: append that paragraph. Keep the rest of the file.
 
 ## Before writing
 
@@ -82,7 +94,7 @@ Stop when a stranger can answer, from the item alone:
 
 ## Done
 
-`HANDOFF.md` has the item. Commit only that file, then stop. No push. Not a git repo: stop without committing.
+`HANDOFF.md` has the item. Commit `HANDOFF.md`, and `AGENTS.md` when this skill wrote that file. Then stop. No push. Not a git repo: stop without committing.
 
 `git status` and `git diff` first. Never `git config`, `--no-verify`, `-i`, or `git add -p`. No amend. Never secrets. Subject ≤50: present tense, imperative, first letter not capitalized, no trailing `.`. Body: bullets.
 
